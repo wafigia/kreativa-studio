@@ -1,0 +1,74 @@
+{% extends "base.html" %} {% block title %}Portofolio — KreativaStudio{%
+endblock %} {% block head %}
+<style>
+  .page-hero {
+    padding: 80px 5vw 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .portfolio-big {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .portfolio-big-item {
+    border-radius: var(--radius);
+    aspect-ratio: 4/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .portfolio-big-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+  }
+  .portfolio-cat-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .portfolio-proj-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+    text-align: center;
+  }
+</style>
+{% endblock %} {% block content %}
+<section class="page-hero">
+  <div class="section-label">Hasil Kerja Kami</div>
+  <h1 class="section-title">Portofolio</h1>
+  <p class="section-desc">
+    Beberapa proyek terpilih yang sudah kami kerjakan. Karya nyata, klien nyata.
+  </p>
+</section>
+
+<section>
+  <div class="portfolio-big">
+    {% for p in portfolio %}
+   <div class="portfolio-big-item" style="background-image: url('/static/{{ p.img }}'); background-size: 70%!important ; background-repeat: no-repeat; background-position: center;"></div>
+      <div style="text-align: center; padding: 20px">
+        <div class="portfolio-cat-tag">{{ p.category }}</div>
+        <div class="portfolio-proj-name">{{ p.title }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div style="text-align: center; margin-top: 48px">
+    <p style="color: var(--muted); margin-bottom: 20px">
+      Tertarik dengan hasil kerja kami? Yuk diskusi proyek kamu.
+    </p>
+    <a href="/kontak" class="btn btn-primary">Hubungi Kami 🚀</a>
+  </div>
+</section>
+{% endblock %}

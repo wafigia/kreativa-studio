@@ -1,0 +1,272 @@
+{% extends "base.html" %} {% block head %}
+<style>
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 77, 0, 0.08) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+  .hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .hero-badge span {
+    color: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+    display: block;
+  }
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 40px;
+    max-width: 500px;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-number {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+  }
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    transition: all 0.25s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    border-color: var(--accent);
+  }
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .service-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .service-price {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .section-alt {
+    background: var(--cream);
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .portfolio-item {
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+  }
+  .portfolio-item:hover {
+    transform: scale(1.02);
+  }
+  .portfolio-category {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .portfolio-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .cta-section {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+  }
+  .cta-section .section-title {
+    color: var(--paper);
+  }
+  .cta-section .section-desc {
+    color: rgba(255, 255, 255, 0.55);
+    margin: 0 auto 40px;
+  }
+  .cta-section .btn-primary {
+    font-size: 1rem;
+    padding: 16px 36px;
+  }
+</style>
+{% endblock %} {% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      ✦ <span>Jasa Kreatif Digital</span> — Medan, Indonesia
+    </div>
+    <h1>Bikin Bisnis Kamu<em>Keliatan Pro.</em></h1>
+    <p class="hero-desc">
+      Website keren, logo berkarakter, feed Instagram estetik — semua dalam satu
+      tempat. Kami bantu brand kamu tampil beda dan dipercaya.
+    </p>
+    <div class="hero-actions">
+      <a href="/kontak" class="btn btn-primary">🚀 Mulai Sekarang</a>
+      <a href="/portofolio" class="btn btn-outline">Lihat Karya</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Klien Puas</div>
+      </div>
+      <div>
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Proyek Selesai</div>
+      </div>
+      <div>
+        <div class="stat-number">3 Hari</div>
+        <div class="stat-label">Estimasi Pengerjaan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Apa yang Kami Tawarkan</div>
+  <h2 class="section-title">Layanan Kami</h2>
+  <p class="section-desc">
+    Dari logo sampai website, kami tangani semuanya dengan serius.
+  </p>
+  <div class="services-grid">
+    {% for s in services %}
+    <a href="/layanan" class="service-card">
+      <span class="service-icon">{{ s.icon }}</span>
+      <div class="service-title">{{ s.title }}</div>
+      <p class="service-desc">{{ s.desc }}</p>
+      <div class="service-price">{{ s.price }}</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="section-label">Hasil Kerja Kami</div>
+  <h2 class="section-title">Portofolio Terbaru</h2>
+  <p class="section-desc">
+    Sebagian karya yang sudah kami selesaikan untuk klien.
+  </p>
+  <div class="portfolio-grid">
+    {% for p in portfolio %}
+    <div class="portfolio-item" style="background-image: url('/static/{{ p.img }}'); background-size: cover; background-position: center;"></div>
+      <div style="text-align: center; padding: 20px">
+        <div class="portfolio-category">{{ p.category }}</div>
+        <div class="portfolio-name">{{ p.title }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div style="text-align: center; margin-top: 36px">
+    <a href="/portofolio" class="btn btn-outline">Lihat Semua Karya →</a>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="section-label" style="color: rgba(255, 77, 0, 0.8)">
+    Siap Mulai?
+  </div>
+  <h2 class="section-title">Yuk, Ceritain Proyekmu</h2>
+  <p class="section-desc">
+    Konsultasi gratis, tanpa komitmen. Kami siap dengerin dan kasih solusi
+    terbaik buat bisnismu.
+  </p>
+  <a href="/kontak" class="btn btn-primary">💬 Hubungi via WhatsApp</a>
+</section>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "base.html" %} {% block title %}Layanan — KreativaStudio{% endblock
+%} {% block head %}
+<style>
+  .page-hero {
+    padding: 80px 5vw 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .service-detail {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    transition: box-shadow 0.2s;
+  }
+  .service-detail:hover {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  }
+  .service-detail-icon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .service-detail-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .service-detail-desc {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .service-detail-price {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .feature-list li::before {
+    content: "✓";
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  @media (max-width: 720px) {
+    .service-detail {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %} {% block content %}
+<section class="page-hero">
+  <div class="section-label">Yang Bisa Kami Bantu</div>
+  <h1 class="section-title">Layanan Kami</h1>
+  <p class="section-desc">
+    Pilih layanan yang paling kamu butuhkan, atau gabungkan beberapa untuk hasil
+    maksimal.
+  </p>
+</section>
+
+<section>
+  <div class="services-list">
+    {% for s in services %}
+    <div class="service-detail">
+      <div>
+        <span class="service-detail-icon">{{ s.icon }}</span>
+        <div class="service-detail-title">{{ s.title }}</div>
+        <p class="service-detail-desc">{{ s.desc }}</p>
+        <div class="service-detail-price">{{ s.price }}</div>
+        <a href="/kontak" class="btn btn-primary">Pesan Sekarang →</a>
+      </div>
+      <div>
+        <p
+          style="
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 16px;
+          "
+        >
+          Sudah Termasuk
+        </p>
+        <ul class="feature-list">
+          {% for f in s.features %}
+          <li>{{ f }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
